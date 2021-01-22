@@ -8,4 +8,4 @@ Encyclopedia.ItemPools
   * `ItemPoolType.POOL_SHOP = 1`.
   * `Encyclopedia.ItemPools.POOL_SHOP = 2`.
 
-- Note: Since the mod is still at an unfinished state, this page might lack some variables.
+Note: Since the mod is still at an unfinished state, this page might lack some variables.
