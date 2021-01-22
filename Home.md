@@ -1,2 +1,10 @@
 Welcome to the encyclopedia-docs wiki!
 Adding your own items and else to the Encyclopedia is pretty easy, this documentation is meant to teach you the bases.
+
+### Base functionality.
+* [Adding Items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Items)
+* [Adding Trinkets](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Trinkets)
+
+### Extra tools.
+* [Mod Variables](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Variables)
+* [Mod Functions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Functions)
