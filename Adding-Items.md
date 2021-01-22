@@ -7,7 +7,7 @@ Encyclopedia.AddItem(mod, class, id, wikidesc, pools, name, desc)
   * **Note**: On smaller mods, it's recommended to leave this argument as nil, so the item gets added to "general mods" instead of occupying a new cateogory in the menu.
 * `id`: 'number'. Your item's id.
 * `wikidesc`: 'table'. Your wiki table for the item. (optional)
-  * See [here](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions) how to make Wiki descriptions.
+  * See here [how to make Wiki descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions).
 * `pools`: 'table': A table of pools. (optional)
   * Make sure to follow the [mod's variables](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Variables), not the vanilla enumerations.
 * `name`: 'string'. The name of your item, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
