@@ -22,15 +22,10 @@ local FunkyItem = Isaac.GetItemIdByName("Funky Item")
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(
-  nil,
-  FunkyItem,
-  nil,
-  {
-    Encyclopedia.ItemPools.POOL_TREASURE,
-    Encyclopedia.ItemPools.POOL_GREED_TREASURE,
-  }
-)
+Encyclopedia.AddItem(nil, FunkyItem, nil, {
+  Encyclopedia.ItemPools.POOL_TREASURE,
+  Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+})
 
 end
 ```
@@ -42,13 +37,7 @@ local FunkyItem = Isaac.GetItemIdByName("<Funky Item>")
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(
-  nil,
-  FunkyItem,
-  nil,
-  nil,
-  "Funky Item"
-)
+Encyclopedia.AddItem(nil, FunkyItem, nil, nil, "Funky Item")
 
 end
 ```
@@ -75,15 +64,10 @@ local Wiki = {
   }
 }
 
-Encyclopedia.AddItem(
-  nil,
-  FunkyItem,
-  Wiki.Funky,
-  {
-    Encyclopedia.ItemPools.POOL_TREASURE,
-    Encyclopedia.ItemPools.POOL_GREED_TREASURE,
-  }
-)
+Encyclopedia.AddItem(nil, FunkyItem, Wiki.Funky, {
+  Encyclopedia.ItemPools.POOL_TREASURE,
+  Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+})
 
 end
 ```
@@ -103,15 +87,10 @@ end
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(
-  nil,
-  FunkyItem,
-  Encyclopedia.EIDtoWiki(FunkyDescrption),
-  {
-    Encyclopedia.ItemPools.POOL_TREASURE,
-    Encyclopedia.ItemPools.POOL_GREED_TREASURE,
-  }
-)
+Encyclopedia.AddItem(nil, FunkyItem, Encyclopedia.EIDtoWiki(FunkyDescrption), {
+  Encyclopedia.ItemPools.POOL_TREASURE,
+  Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+})
 
 end
 ```
