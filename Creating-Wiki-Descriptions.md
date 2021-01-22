@@ -75,7 +75,7 @@ Encyclopedia.EIDtoWiki(desc, title)
 ### Example.
 ```lua
 local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enough funk, you will summon Funky Kong."
-local ChunkyDescription = "And then there's Chunky!#...#{{WARNING}} He's dead."
+local ChunkyDescription = "And then there's Chunky! #... #{{WARNING}} He's dead."
 
 local FunkyWiki = Encyclopedia.EIDtoWiki(FunkyDescription)
 local ChunkyDescription = Encyclopedia.EIDtoWiki(FunkyDescription, "Rest in peace")
