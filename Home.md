@@ -4,6 +4,7 @@ Adding your own items and else to the Encyclopedia is pretty easy, this document
 ### Base functionality.
 * [Adding Items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Items)
 * [Adding Trinkets](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Trinkets)
+* [Creating WIki Descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions)
 
 ### Extra tools.
 * [Mod Variables](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Variables)
