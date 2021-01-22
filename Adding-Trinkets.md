@@ -1,8 +1,7 @@
 ## Function syntax.
 ```lua
-Encyclopedia.AddTrinket(mod, class, id, wikidesc, name, desc)
+Encyclopedia.AddTrinket(class, id, wikidesc, name, desc)
 ```
-* `mod`: 'table'. The mod directory.
 * `class`: 'string'. The class for your trinket, usually referenced as your mod's name. (optional)
   * **Note**: On smaller mods, it's recommended to leave this argument as nil, so the item gets added to "general mods" instead of occupying a new cateogory in the menu.
 * `id`: 'number'. Your trinket's id.
@@ -21,9 +20,7 @@ local FunkyTrinket = Isaac.GetTrinketIdByName("Funky Trinket")
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaTrinket = Encyclopedia.AddTrinket
-
-MyMod:AddEncyclopediaTrinket(nil, FunkyTrinket)
+Encyclopedia.AddTrinket(nil, FunkyTrinket)
 
 end
 ```
@@ -35,9 +32,7 @@ local FunkyTrinket = Isaac.GetTrinketIdByName("<Funky Trinket>")
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaTrinket = Encyclopedia.AddTrinket
-
-MyMod:AddEncyclopediaTrinket(nil, FunkyTrinket, nil, "Funky Trinket")
+Encyclopedia.AddTrinket(nil, FunkyTrinket, nil, "Funky Trinket")
 
 end
 ```
@@ -48,8 +43,6 @@ local MyMod = RegisterMod("Super Mod", 1)
 local FunkyTrinket = Isaac.GetTrinketIdByName("Funky Trinket")
 
 if Encyclopedia then
-
-MyMod.AddEncyclopediaTrinket = Encyclopedia.AddTrinket
 
 local Wiki = {
   Funky = {
@@ -66,7 +59,7 @@ local Wiki = {
   }
 }
 
-MyMod:AddEncyclopediaTrinket(nil, FunkyTrinket, Wiki.Funky)
+Encyclopedia.AddTrinket(nil, FunkyTrinket, Wiki.Funky)
 
 end
 ```
@@ -86,9 +79,7 @@ end
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaTrinket = Encyclopedia.AddTrinket
-
-MyMod:AddEncyclopediaTrinket(
+Encyclopedia.AddTrinket(
   nil,
   FunkyTrinket,
   Encyclopedia.EIDtoWiki(FunkyDescrption)
@@ -106,9 +97,7 @@ local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enoug
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaTrinket = Encyclopedia.AddTrinket
-
-MyMod:AddEncyclopediaTrinket(
+Encyclopedia.AddTrinket(
   "Funky Kong Pack (25+ Trinkets)",
   FunkyTrinket,
   Encyclopedia.EIDtoWiki(FunkyDescrption)
