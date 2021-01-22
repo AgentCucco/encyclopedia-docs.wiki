@@ -39,3 +39,10 @@ Encyclopedia.AddItemPoolSprite(id, sprite)
 * Adds a new itempool sprite to the Encyclopedia, linked to the id.
 * `id`: 'number'. Your custom pool id. (Generated with Encyclopedia.GetItemPoolIdByName().)
 * `sprite`: 'sprite'. Your custom sprite object. (Either manually generated, or with Encyclopedia.RegisterSprite().)
+
+## Autogenerating a Wiki table.
+```lua
+Encyclopedia.EIDtoWiki(desc, title)
+```
+* Returns a table in Wiki format.
+* See [Creating Wiki Descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions) to learn how to use it.
