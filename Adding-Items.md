@@ -1,8 +1,7 @@
 ## Function syntax.
 ```lua
-Encyclopedia.AddItem(mod, class, id, wikidesc, pools, name, desc)
+Encyclopedia.AddItem(class, id, wikidesc, pools, name, desc)
 ```
-* `mod`: 'table'. The mod directory.
 * `class`: 'string'. The class for your item, usually referenced as your mod's name. (optional)
   * **Note**: On smaller mods, it's recommended to leave this argument as nil, so the item gets added to "general mods" instead of occupying a new cateogory in the menu.
 * `id`: 'number'. Your item's id.
@@ -23,9 +22,7 @@ local FunkyItem = Isaac.GetItemIdByName("Funky Item")
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaItem = Encyclopedia.AddItem
-
-MyMod:AddEncyclopediaItem(
+Encyclopedia.AddItem(
   nil,
   FunkyItem,
   nil,
@@ -45,9 +42,7 @@ local FunkyItem = Isaac.GetItemIdByName("<Funky Item>")
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaItem = Encyclopedia.AddItem
-
-MyMod:AddEncyclopediaItem(
+Encyclopedia.AddItem(
   nil,
   FunkyItem,
   nil,
@@ -65,8 +60,6 @@ local FunkyItem = Isaac.GetItemIdByName("Funky Item")
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaItem = Encyclopedia.AddItem
-
 local Wiki = {
   Funky = {
     { -- Effect
@@ -82,7 +75,7 @@ local Wiki = {
   }
 }
 
-MyMod:AddEncyclopediaItem(
+Encyclopedia.AddItem(
   nil,
   FunkyItem,
   Wiki.Funky,
@@ -110,9 +103,7 @@ end
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaItem = Encyclopedia.AddItem
-
-MyMod:AddEncyclopediaItem(
+Encyclopedia.AddItem(
   nil,
   FunkyItem,
   Encyclopedia.EIDtoWiki(FunkyDescrption),
@@ -134,9 +125,7 @@ local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enoug
 
 if Encyclopedia then
 
-MyMod.AddEncyclopediaItem = Encyclopedia.AddItem
-
-MyMod:AddEncyclopediaItem(
+Encyclopedia.AddItem(
   "Funky Kong Pack (25+ Items)",
   FunkyItem,
   Encyclopedia.EIDtoWiki(FunkyDescrption),
