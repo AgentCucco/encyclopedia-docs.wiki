@@ -7,7 +7,7 @@ Encyclopedia.AddTrinket(mod, class, id, wikidesc, name, desc)
   * **Note**: On smaller mods, it's recommended to leave this argument as nil, so the item gets added to "general mods" instead of occupying a new cateogory in the menu.
 * `id`: 'number'. Your trinket's id.
 * `wikidesc`: 'table'. Your wiki table for the trinket. (optional)
-  * See [here](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions) how to make Wiki descriptions.
+  * See here [how to make Wiki descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions).
 * `name`: 'string'. The name of your trinket, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
 * `desc`: 'string'. The description of your trinket, used in case the description in the xml causes an [ERROR] tag to display in-game. (optional)
 
