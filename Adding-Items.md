@@ -58,7 +58,7 @@ if Encyclopedia then
 
 Encyclopedia.AddItem({
   ID = FunkyItem,
-  Name = "Funky Item"),
+  Name = "Funky Item",
 })
 
 end
