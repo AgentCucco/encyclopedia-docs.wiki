@@ -1,16 +1,32 @@
 ## Function syntax.
 ```lua
-Encyclopedia.AddItem(class, id, wikidesc, pools, name, desc)
+Encyclopedia.AddItem(itemTab)
 ```
-* `class`: 'string'. The class for your item, usually referenced as your mod's name. (optional)
-  * **Note**: On smaller mods, it's recommended to leave this argument as nil, so the item gets added to "general mods" instead of occupying a new cateogory in the menu.
-* `id`: 'number'. Your item's id.
-* `wikidesc`: 'table'. Your wiki table for the item. (optional)
+* **`ItemTab`: 'table'. A table containing the main arguments for the item.**
+
+List of arguments in `ItemTab`:
+* `Class`: 'string'. The class for your item, usually referenced as your mod's name. (optional)
+  * **Note**: On smaller mods, it's recommended to not add this argument, so the item gets added to "general mods" instead of occupying a new category in the menu.
+* `ID`: 'number'. Your item's id.
+* `WikiDesc`: 'table'. Your wiki table for the item. (optional)
   * See here [how to make Wiki descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions).
-* `pools`: 'table': A table of pools. (optional)
+* `Pools`: 'table': A table of pools. (optional)
   * Make sure to follow the [mod's variables](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Variables), not the vanilla enumerations.
-* `name`: 'string'. The name of your item, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
-* `desc`: 'string'. The description of your item, used in case the description in the xml causes an [ERROR] tag to display in-game. (optional)
+* `Name`: 'string'. The name of your item, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
+* `Desc`: 'string'. The description of your item, used in case the description in the xml causes an [ERROR] tag to display in-game. (optional)
+* `Hide`: 'boolean': Used in case you want to hide your item from the menu.
+  * Item will still show up in the Status screen, the tag is primarily used for secret items.
+* `StatusFunc`: 'function': Used to display a custom tooltip and change wiki entries on the fly, only during the status menu.
+  * Passes (self) as an argument.
+    * `self`: 'table'. Contains the following values [Spr, ShadowSpr, Name, Desc, WikiDesc, Pools, Title, ItemId, typeString, Class]
+      * `ShadowSpr`: 'sprite'. Used to display a shadow below the sprite in the menu. Should always be the same as Spr (a copy, not a reference).
+      * `Title`: 'string'. The name of the mod.
+      * `typeString`: 'string'. The type of item, handled internally by the mod, do not modify.
+  * Runs when the status menu is opened.
+  * **Note**: The tooltip change will be permanent, so make sure to use this wisely.
+* `StatusClose`: 'function': Used to revert items back to default when the menu is closed.
+  * Passes (self) as an argument.
+  * Runs when the status menu is closed.
 
 ## How to add an item to the encyclopedia.
 You can choose to register your item differently depending on how much effort you wanna put into the encyclopedia compatibility.
@@ -22,9 +38,12 @@ local FunkyItem = Isaac.GetItemIdByName("Funky Item")
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(nil, FunkyItem, nil, {
-  Encyclopedia.ItemPools.POOL_TREASURE,
-  Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+Encyclopedia.AddItem({
+  ID = FunkyItem,
+  Pools = {
+    Encyclopedia.ItemPools.POOL_TREASURE,
+    Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+  },
 })
 
 end
@@ -37,7 +56,10 @@ local FunkyItem = Isaac.GetItemIdByName("<Funky Item>")
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(nil, FunkyItem, nil, nil, "Funky Item")
+Encyclopedia.AddItem({
+  ID = FunkyItem,
+  Name = "Funky Item"),
+})
 
 end
 ```
@@ -64,9 +86,13 @@ local Wiki = {
   }
 }
 
-Encyclopedia.AddItem(nil, FunkyItem, Wiki.Funky, {
-  Encyclopedia.ItemPools.POOL_TREASURE,
-  Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+Encyclopedia.AddItem({
+  ID = FunkyItem,
+  WikiDesc = Wiki.Funky,
+  Pools = {
+    Encyclopedia.ItemPools.POOL_TREASURE,
+    Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+  },
 })
 
 end
@@ -87,9 +113,13 @@ end
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(nil, FunkyItem, Encyclopedia.EIDtoWiki(FunkyDescrption), {
-  Encyclopedia.ItemPools.POOL_TREASURE,
-  Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+Encyclopedia.AddItem({
+  ID = FunkyItem,
+  WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+  Pools = {
+    Encyclopedia.ItemPools.POOL_TREASURE,
+    Encyclopedia.ItemPools.POOL_GREED_TREASURE,
+  },
 })
 
 end
@@ -104,15 +134,17 @@ local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enoug
 
 if Encyclopedia then
 
-Encyclopedia.AddItem(
-  "Funky Kong Pack (25+ Items)",
-  FunkyItem,
-  Encyclopedia.EIDtoWiki(FunkyDescrption),
-  {
+Encyclopedia.AddItem({
+  Class = "Funky Kong Pack (25+ Items)",
+  ID = FunkyItem,
+  WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+  Pools = {
     Encyclopedia.ItemPools.POOL_TREASURE,
     Encyclopedia.ItemPools.POOL_GREED_TREASURE,
-  }
-)
+  },
+})
 
 end
 ```
+
+StatusFunc / StatusClose function examples pending.
