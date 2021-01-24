@@ -1,14 +1,30 @@
 ## Function syntax.
 ```lua
-Encyclopedia.AddTrinket(class, id, wikidesc, name, desc)
+Encyclopedia.AddTrinket(itemTab)
 ```
-* `class`: 'string'. The class for your trinket, usually referenced as your mod's name. (optional)
-  * **Note**: On smaller mods, it's recommended to leave this argument as nil, so the item gets added to "general mods" instead of occupying a new cateogory in the menu.
-* `id`: 'number'. Your trinket's id.
-* `wikidesc`: 'table'. Your wiki table for the trinket. (optional)
+* **`ItemTab`: 'table'. A table containing the main arguments for the trinket.**
+
+List of arguments in `ItemTab`:
+* `Class`: 'string'. The class for your trinket, usually referenced as your mod's name. (optional)
+  * **Note**: On smaller mods, it's recommended to not add this argument, so the trinket gets added to "general mods" instead of occupying a new category in the menu.
+* `ID`: 'number'. Your trinket's id.
+* `WikiDesc`: 'table'. Your wiki table for the trinket. (optional)
   * See here [how to make Wiki descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions).
-* `name`: 'string'. The name of your trinket, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
-* `desc`: 'string'. The description of your trinket, used in case the description in the xml causes an [ERROR] tag to display in-game. (optional)
+* `Name`: 'string'. The name of your trinket, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
+* `Desc`: 'string'. The description of your trinket, used in case the description in the xml causes an [ERROR] tag to display in-game. (optional)
+* `Hide`: 'boolean': Used in case you want to hide your trinket from the menu. (optional)
+  * Trinket will still show up in the Status screen, the tag is primarily used for secret trinkets.
+* `StatusFunc`: 'function': Used to display a custom tooltip and change wiki entries on the fly, only during the status menu.
+  * Passes (self) as an argument.
+    * `self`: 'table'. Contains the following values [Spr, ShadowSpr, Name, Desc, WikiDesc, Pools, Title, ItemId, typeString, Class]
+      * `ShadowSpr`: 'sprite'. Used to display a shadow below the sprite in the menu. Should always be the same as Spr (a copy, not a reference).
+      * `Title`: 'string'. The name of the mod.
+      * `typeString`: 'string'. The type of trinket, handled internally by the mod, do not modify.
+  * Runs when the status menu is opened.
+  * **Note**: The tooltip change will be permanent, so make sure to use this wisely.
+* `StatusClose`: 'function': Used to revert trinkets back to default when the menu is closed.
+  * Passes (self) as an argument.
+  * Runs when the status menu is closed.
 
 ## How to add an trinket to the encyclopedia.
 You can choose to register your trinket differently depending on how much effort you wanna put into the encyclopedia compatibility.
@@ -20,7 +36,7 @@ local FunkyTrinket = Isaac.GetTrinketIdByName("Funky Trinket")
 
 if Encyclopedia then
 
-Encyclopedia.AddTrinket(nil, FunkyTrinket)
+Encyclopedia.AddTrinket({ID = FunkyTrinket})
 
 end
 ```
@@ -32,7 +48,10 @@ local FunkyTrinket = Isaac.GetTrinketIdByName("<Funky Trinket>")
 
 if Encyclopedia then
 
-Encyclopedia.AddTrinket(nil, FunkyTrinket, nil, "Funky Trinket")
+Encyclopedia.AddTrinket({
+  ID = FunkyTrinket,
+  Name = "Funky Trinket",
+})
 
 end
 ```
@@ -59,7 +78,10 @@ local Wiki = {
   }
 }
 
-Encyclopedia.AddTrinket(nil, FunkyTrinket, Wiki.Funky)
+Encyclopedia.AddTrinket({
+  ID = FunkyTrinket,
+  WikiDesc = Wiki.Funky,
+})
 
 end
 ```
@@ -79,11 +101,10 @@ end
 
 if Encyclopedia then
 
-Encyclopedia.AddTrinket(
-  nil,
-  FunkyTrinket,
-  Encyclopedia.EIDtoWiki(FunkyDescrption)
-)
+Encyclopedia.AddTrinket({
+  ID = FunkyTrinket,
+  WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+})
 
 end
 ```
@@ -97,11 +118,13 @@ local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enoug
 
 if Encyclopedia then
 
-Encyclopedia.AddTrinket(
-  "Funky Kong Pack (25+ Trinkets)",
-  FunkyTrinket,
-  Encyclopedia.EIDtoWiki(FunkyDescrption)
-)
+Encyclopedia.AddTrinket({
+  Class = "Funky Kong Pack (25+ Trinkets)",
+  ID = FunkyTrinket,
+  WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+})
 
 end
 ```
+
+StatusFunc / StatusClose function examples pending.
