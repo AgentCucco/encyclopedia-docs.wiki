@@ -14,9 +14,9 @@ List of arguments in `ItemTab`:
   * Make sure to follow the [mod's variables](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Variables), not the vanilla enumerations.
 * `Name`: 'string'. The name of your item, used in case the name in the xml causes an [ERROR] tag to display in-game. (optional)
 * `Desc`: 'string'. The description of your item, used in case the description in the xml causes an [ERROR] tag to display in-game. (optional)
-* `Hide`: 'boolean': Used in case you want to hide your item from the menu.
+* `Hide`: 'boolean': Used in case you want to hide your item from the menu. (optional)
   * Item will still show up in the Status screen, the tag is primarily used for secret items.
-* `StatusFunc`: 'function': Used to display a custom tooltip and change wiki entries on the fly, only during the status menu.
+* `StatusFunc`: 'function': Used to display a custom tooltip and change wiki entries on the fly, only during the status menu. (optional)
   * Passes (self) as an argument.
     * `self`: 'table'. Contains the following values [Spr, ShadowSpr, Name, Desc, WikiDesc, Pools, Title, ItemId, typeString, Class]
       * `ShadowSpr`: 'sprite'. Used to display a shadow below the sprite in the menu. Should always be the same as Spr (a copy, not a reference).
@@ -24,7 +24,7 @@ List of arguments in `ItemTab`:
       * `typeString`: 'string'. The type of item, handled internally by the mod, do not modify.
   * Runs when the status menu is opened.
   * **Note**: The tooltip change will be permanent, so make sure to use this wisely.
-* `StatusClose`: 'function': Used to revert items back to default when the menu is closed.
+* `StatusClose`: 'function': Used to revert items back to default when the menu is closed. (optional)
   * Passes (self) as an argument.
   * Runs when the status menu is closed.
 
