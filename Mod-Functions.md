@@ -1,18 +1,47 @@
 ## Adding an Item to the Encyclopedia.
 ```lua
-Encyclopedia.AddItem(mod, class, id, wikidesc, pools, name, desc)
+Encyclopedia.AddItem(itemTab)
 ```
-* Adds an item the 'Items' encyclopedia menu.
+* Adds an item to the 'Items' encyclopedia menu.
 * See [Adding Items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Items) to learn how to use it.
 
 ## Adding a trinket to the Encyclopedia.
 ```lua
-Encyclopedia.AddTrinket(mod, class, id, wikidesc, name, desc)
+Encyclopedia.AddTrinket(itemTab)
 ```
-* Adds a trinket the 'Trinkets' encyclopedia menu.
+* Adds a trinket to the 'Trinkets' encyclopedia menu.
 * See [Adding Trinkets](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Trinkets) to learn how to use it.
 
-## Adding a new itempool to the mod.
+## Adding a pocket item to the Encyclopedia.
+```lua
+Encyclopedia.AddPocketItem(itemTab, etype)
+```
+* Adds a pocket item to the 'Pocket Items' encyclopedia menu.
+  * Also autogenerates a new tab if there wasn't one related to etype.
+* See [Adding Pocket Items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pocket-Items) to learn how to use it.
+
+## Adding a card to the Encyclopedia.
+```lua
+Encyclopedia.AddCard(itemTab)
+```
+* Adds a card to the 'Card' encyclopedia submenu in 'Pocket Items'.
+* See [Adding Cards](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Cards) to learn how to use it.
+
+## Adding a rune to the Encyclopedia.
+```lua
+Encyclopedia.AddRune(itemTab)
+```
+* Adds a rune to the 'Rune' encyclopedia submenu in 'Pocket Items'.
+* See [Adding Runes](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Runes) to learn how to use it.
+
+## Adding a pill to the Encyclopedia.
+```lua
+Encyclopedia.AddPill(itemTab)
+```
+* Adds a pill to the 'Pill' encyclopedia submenu in 'Pocket Items'.
+* See [Adding Pills](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pills) to learn how to use it.
+
+## Adding a new itempool to the Encyclopedia.
 ```lua
 Encyclopedia.GetItemPoolIdByName(name)
 ```
