@@ -162,7 +162,7 @@ local function UpdateSyringeStatus(self)
   local Known = M_SYR.CurrentRunPool[syringe.Index].Known
 
   for i, item in pairs(Encyclopedia.pocketitemsTable.syringes.allinternal) do -- Iterates over all, hidden and not, syringes.
-    if item.SyringeID == syringe.Syringe then
+    if item.SyringeID == syringe.Syringe.ID then
       if Known then -- If it's revealed, return the real syringe.
         self.Name = item.Name
         self.Desc = item.Desc
