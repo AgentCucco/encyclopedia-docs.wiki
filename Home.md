@@ -5,6 +5,10 @@ Adding your own items and else to the Encyclopedia is pretty easy, this document
 * [Adding Items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Items)
 * [Adding Trinkets](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Trinkets)
 * [Adding Pocket items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pocket-items)
+  * [Adding Cards](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Cards)
+  * [Adding Runes](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Runes)
+  * [Adding Pills](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pills)
+  * [Adding custom Pocket items](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Custom-Pocket-items)
 * [Creating WIki Descriptions](https://github.com/AgentCucco/encyclopedia-docs/wiki/Creating-Wiki-Descriptions)
 
 ### Extra tools.
