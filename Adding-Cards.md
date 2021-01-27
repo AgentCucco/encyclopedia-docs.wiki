@@ -76,7 +76,7 @@ local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enoug
 
 if EID then
 
-EID:addCollectible(FunkyCard, FunkyDescription)
+EID:addCard(FunkyCard, FunkyDescription)
 
 end
 
