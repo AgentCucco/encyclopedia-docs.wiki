@@ -94,18 +94,18 @@ function Encyclopedia.AddSyringe(itemTab)
   if not itemTab.Spr then
     if Syringe.Type == M_SYR.TYPES.Positive then
       if Syringe.Exclusive then
-        itemTab.Spr = SyrMod.RegisterSprite("gfx/encyclopedia.syringes.anm2", "gfx/items/pick ups/pickup_syringes.png", "Unicorn Syringe")[1]
+        itemTab.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.syringes.anm2", "Unicorn Syringe")
       else
-        itemTab.Spr = SyrMod.RegisterSprite("gfx/encyclopedia.syringes.anm2", "gfx/items/pick ups/pickup_syringes.png", "Green Syringe")[1]
+        itemTab.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.syringes.anm2", "Green Syringe")
       end
     elseif Syringe.Type == M_SYR.TYPES.Negative then
       if Syringe.Exclusive then
-        itemTab.Spr = SyrMod.RegisterSprite("gfx/encyclopedia.syringes.anm2", "gfx/items/pick ups/pickup_syringes.png", "Black Syringe")[1]
+        itemTab.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.syringes.anm2", "Black Syringe")
       else
-        itemTab.Spr = SyrMod.RegisterSprite("gfx/encyclopedia.syringes.anm2", "gfx/items/pick ups/pickup_syringes.png", "Red Syringe")[1]
+        itemTab.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.syringes.anm2", "Red Syringe")
       end
     elseif Syringe.Type == M_SYR.TYPES.Neutral then
-      itemTab.Spr = SyrMod.RegisterSprite("gfx/encyclopedia.syringes.anm2", "gfx/items/pick ups/pickup_syringes.png", "Yellow Syringe")[1]
+      itemTab.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.syringes.anm2", "Yellow Syringe")
     end
   end
   
@@ -147,7 +147,7 @@ local function newAutogeneration()
       end
     end
     
-    return true
+    return true -- Continue internal logic.
   end
 end
 Encyclopedia.AutogenerateUnknownItems = newAutogeneration
@@ -169,10 +169,45 @@ local function UpdateSyringeStatus(self)
         self.WikiDesc = item.WikiDesc
         
         return self
-      else -- Continue internal code.
-        return
+      else
+        return -- Continue internal code.
       end
     end
   end
 end
+```
+
+### Overwriting the original cards (if a pooling system is used).
+If your custom items behave similar to pills or syringes, you will need to overwrite the original cards used to pool them.
+
+```lua
+-- Do this for all of your custom items.
+Encyclopedia.AddCard({ -- ClearSyringe
+  Class = "syringes",
+  ID = SyringeColors.ClearSyringe,
+  Name = "Unknown Syringe",
+  Description = "???",
+  Hide = true, -- So it doesn't appear in the cards menu.
+  StatusFunc = UpdateSyringeStatus,
+  Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.syringes.anm2", "Clear Syringe"),
+})
+```
+
+### Adding your own custom items to the Encyclopedia.
+Once you have the autogeneration system done, you can finally add your custom items to it.
+
+```lua
+-- Repeat for all.
+Encyclopedia.AddSyringe({ -- 1.DPSBoost
+	Class = "syringes",
+	ID = M_SYR.TOT_SYR.DPSBoost,
+	WikiDesc = SyringesWiki.DPSBoost,
+	ModName = SyrMod.ModName,
+})
+Encyclopedia.AddSyringe({ -- 2.LuckBoost
+	Class = "syringes",
+	ID = M_SYR.TOT_SYR.LuckBoost,
+	WikiDesc = SyringesWiki.LuckBoost,
+	ModName = SyrMod.ModName,
+})
 ```
