@@ -1,0 +1,129 @@
+## Function syntax.
+```lua
+Encyclopedia.AddCard(itemTab)
+```
+* **`ItemTab`: 'table'. A table containing the main arguments for the item.**
+
+List of arguments in `ItemTab`:
+* [General Pocket item arguments](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pocket-items)
+
+## How to add a card to the encyclopedia.
+You can choose to register your card differently depending on how much effort you wanna put into the encyclopedia compatibility.
+
+### Just the card with no wiki.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("Funky Card")
+
+if Encyclopedia then
+
+Encyclopedia.AddCard({ID = FunkyCard})
+
+end
+```
+
+### The card with no wiki or pools, but with a name tweak.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("<Funky Card>")
+
+if Encyclopedia then
+
+Encyclopedia.AddCard({
+  ID = FunkyCard,
+  Name = "Funky Card",
+})
+
+end
+```
+
+### The card with a manual wiki.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("Funky Card")
+
+if Encyclopedia then
+
+local Wiki = {
+  Funky = {
+    { -- Effect
+      {str = "Effect", fsize = 2, clr = 3, halign = 0},
+      {str = "Gives you some massive funk boost."},
+      {str = "If you get enough funk boost (20), summon Funky Kong."},
+      {str = "+1 Funk point when you are funky."},
+    },
+    { -- Trivia
+      {str = "Trivia", fsize = 2, clr = 3, halign = 0},
+      {str = "I made this card because I honestly really like funky kong."},
+    },
+  }
+}
+
+Encyclopedia.AddCard({
+  ID = FunkyCard,
+  WikiDesc = Wiki.Funky,
+})
+
+end
+```
+
+### The card with an EID wiki.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("Funky Card")
+
+local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enough funk, you will summon Funky Kong."
+
+if EID then
+
+EID:addCollectible(FunkyCard, FunkyDescription)
+
+end
+
+if Encyclopedia then
+
+Encyclopedia.AddCard({
+  ID = FunkyCard,
+  WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+})
+
+end
+```
+
+### If you have a big mod.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("Funky Card")
+
+local FunkyDescription = "{{ArrowUp}} Gives you a lot of funk. #If you get enough funk, you will summon Funky Kong."
+
+if Encyclopedia then
+
+Encyclopedia.AddCard({
+  Class = "Funky Kong Pack (25+ Cards)",
+  ID = FunkyCard,
+  WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+})
+
+end
+```
+
+### If you have custom display system.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("Funky Card")
+
+if Encyclopedia then
+
+Encyclopedia.AddCard({
+  Class = "Funky Kong Pack (25+ Cards)",
+  ID = FunkyCard,
+  StatusFunc = function(self)
+    self.Name = "Funky Mode!"
+
+    return self
+  end,
+})
+
+end
+```
