@@ -3,6 +3,7 @@
 Encyclopedia.AddCard(itemTab)
 ```
 * **`ItemTab`: 'table'. A table containing the main arguments for the item.**
+* Adding a custom `Sprite` is heavily advised, as the game will default any modded cards to the Playing Card sprite.
 
 List of arguments in `ItemTab`:
 * [General Pocket item arguments](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pocket-items)
