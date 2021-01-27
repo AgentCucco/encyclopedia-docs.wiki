@@ -16,12 +16,10 @@ List of arguments in `ItemTab`:
   * Trinket will still show up in the Status screen, the tag is primarily used for secret trinkets.
 * `StatusFunc`: 'function': Used to display a custom tooltip and change wiki entries on the fly, only during the status menu.
   * Passes (self) as an argument.
-    * `self`: 'table'. Contains the following values [Spr, ShadowSpr, Name, Desc, WikiDesc, Pools, Title, ItemId, typeString, Class]
-      * `ShadowSpr`: 'sprite'. Used to display a shadow below the sprite in the menu. Should always be the same as Spr (a copy, not a reference).
-      * `Title`: 'string'. The name of the mod.
-      * `typeString`: 'string'. The type of trinket, handled internally by the mod, do not modify.
-  * Runs when the status menu is opened.
-  * **Note**: The tooltip change will be permanent, so make sure to use this wisely.
+    * `self`: 'table'. Contains the [general trinket variables](https://github.com/AgentCucco/encyclopedia-docs/wiki/Mod-Variables).
+  * Runs when the status menu is opened, or the search box is used.
+  * **Note**: You need to return a table in this function.
+    * `self` is a copy of the original table, so you can change it without compromising the original entry.
 * `StatusClose`: 'function': Used to revert trinkets back to default when the menu is closed.
   * Passes (self) as an argument.
   * Runs when the status menu is closed.
@@ -127,4 +125,30 @@ Encyclopedia.AddTrinket({
 end
 ```
 
-StatusFunc / StatusClose function examples pending.
+### If you have custom display system.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyTrinket = Isaac.GetTrinketIdByName("Funky Trinket")
+
+if Encyclopedia then
+
+local ItemConfig = Isaac.GetItemConfig()
+local ItemPool = Game():GetItemPool()
+
+Encyclopedia.AddTrinket({
+  Class = "Funky Kong Pack (25+ Trinkets)",
+  ID = FunkyTrinket,
+  StatusFunc = function(self)
+    -- Displays a random item sprite every time the menu is updated.
+    local StartSeed = Game():GetSeeds():GetStartSeed()
+    local RandomColl = ItemPool:GetCollectible(math.random(1, ItemPoolType.NUM_ITEMPOOLS - 1), false, StartSeed)
+    local Item = ItemConfig:GetCollectible(RandomColl)
+    
+    self.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.32x32.anm2", "Idle", nil, Item.GfxFileName)
+
+    return self
+  end,
+})
+
+end
+```
