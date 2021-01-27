@@ -177,6 +177,9 @@ local function UpdateSyringeStatus(self)
 end
 ```
 
+## Adding the custom items.
+Once you have all of the helper functions down, all that's left is following the next steps to ensure they work properly.
+
 ### Overwriting the original cards (if a pooling system is used).
 If your custom items behave similar to pills or syringes, you will need to overwrite the original cards used to pool them.
 
