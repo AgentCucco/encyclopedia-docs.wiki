@@ -3,7 +3,7 @@
 Encyclopedia.AddPocketItem(itemTab, etype)
 ```
 * **`ItemTab`: 'table'. A table containing the main arguments for the item.**
-* **`etype`: 'string'. The type of the table. (Ex. "cards", "runes", "pills", "syringes")**
+* **`etype`: 'string'. The type of the table.** (Ex. "cards", "runes", "pills", "syringes")
 
 List of arguments in `ItemTab`:
 * `Class`: 'string'. The class for your pocket item, usually referenced as your mod's name. (optional)
