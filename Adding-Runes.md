@@ -37,6 +37,7 @@ if Encyclopedia then
 Encyclopedia.AddRune({
   ID = FunkyRune,
   Name = "Funky Rune",
+  RuneType = 1,
 })
 
 end
@@ -67,6 +68,7 @@ local Wiki = {
 Encyclopedia.AddRune({
   ID = FunkyRune,
   WikiDesc = Wiki.Funky,
+  RuneType = 1,
 })
 
 end
@@ -90,6 +92,7 @@ if Encyclopedia then
 Encyclopedia.AddRune({
   ID = FunkyRune,
   WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+  RuneType = 1,
 })
 
 end
@@ -108,6 +111,7 @@ Encyclopedia.AddRune({
   Class = "Funky Kong Pack (25+ Runes)",
   ID = FunkyRune,
   WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
+  RuneType = 1,
 })
 
 end
@@ -128,6 +132,7 @@ Encyclopedia.AddRune({
 
     return self
   end,
+  RuneType = 1,
 })
 
 end
