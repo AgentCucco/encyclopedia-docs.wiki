@@ -167,7 +167,7 @@ end
 ### If you have a custom unlock.
 ```lua
 local MyMod = RegisterMod("Super Mod", 1)
-local FunkyTrinket = Isaac.GetItemIdByName("Funky Trinket")
+local FunkyTrinket = Isaac.GetTrinketIdByName("Funky Trinket")
 local FunkyTrinketUnlocked = false
 
 if Encyclopedia then
