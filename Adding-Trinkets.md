@@ -136,7 +136,7 @@ Encyclopedia.AddTrinket({
 end
 ```
 
-### If you have custom display system.
+### If you have a custom display system.
 ```lua
 local MyMod = RegisterMod("Super Mod", 1)
 local FunkyTrinket = Isaac.GetTrinketIdByName("Funky Trinket")
@@ -158,6 +158,29 @@ Encyclopedia.AddTrinket({
     self.Spr = Encyclopedia.RegisterSprite("gfx/encyclopedia.32x32.anm2", "Idle", nil, Item.GfxFileName)
 
     return self
+  end,
+})
+
+end
+```
+
+### If you have a custom unlock.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyTrinket = Isaac.GetItemIdByName("Funky Trinket")
+local FunkyTrinketUnlocked = false
+
+if Encyclopedia then
+
+Encyclopedia.AddTrinket({
+  Class = "Funky Kong Pack (25+ Trinkets)",
+  ID = FunkyTrinket,
+  UnlockFunc = function(self)
+    if not FunkyTrinketUnlocked then
+      self.Desc = "Defeat Funky Kong to unlock"
+      
+      return self
+    end
   end,
 })
 
