@@ -129,12 +129,34 @@ local FunkyPill = Isaac.GetPillEffectByName("Funky Pill")
 if Encyclopedia then
 
 Encyclopedia.AddPill({
-  Class = "Funky Kong Pack (25+ Pills)",
   ID = FunkyPill,
   StatusFunc = function(self)
     self.Name = "Funky Mode!"
 
     return self
+  end,
+  Color = 9,
+})
+
+end
+```
+
+### If you have a custom unlock.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyPill = Isaac.GetPillEffectByName("Funky Pill")
+local FunkyPillUnlocked = false
+
+if Encyclopedia then
+
+Encyclopedia.AddPill({
+  ID = FunkyPill,
+  UnlockFunc = function(self)
+    if not FunkyPillUnlocked then
+      self.Desc = "Defeat Funky Kong to unlock"
+      
+      return self
+    end
   end,
   Color = 9,
 })
