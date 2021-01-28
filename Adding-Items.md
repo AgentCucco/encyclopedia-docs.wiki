@@ -156,7 +156,7 @@ Encyclopedia.AddItem({
 end
 ```
 
-### If you have custom display system.
+### If you have a custom display system.
 ```lua
 local MyMod = RegisterMod("Super Mod", 1)
 local FunkyItem = Isaac.GetItemIdByName("Funky Item")
@@ -171,6 +171,29 @@ Encyclopedia.AddItem({
     self.Pools = {math.random(1, Encyclopedia.ItemPools.NUM_ITEM_POOLS}
 
     return self
+  end,
+})
+
+end
+```
+
+### If you have a custom unlock.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyItem = Isaac.GetItemIdByName("Funky Item")
+local FunkyItemUnlocked = false
+
+if Encyclopedia then
+
+Encyclopedia.AddItem({
+  Class = "Funky Kong Pack (25+ Items)",
+  ID = FunkyItem,
+  UnlockFunc = function(self)
+    if not FunkyItemUnlocked then
+      self.Desc = "Defeat Funky Kong to unlock"
+      
+      return self
+    end
   end,
 })
 
