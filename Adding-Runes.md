@@ -117,7 +117,7 @@ Encyclopedia.AddRune({
 end
 ```
 
-### If you have custom display system.
+### If you have a custom display system.
 ```lua
 local MyMod = RegisterMod("Super Mod", 1)
 local FunkyRune = Isaac.GetCardIdByName("Funky Rune")
@@ -125,12 +125,34 @@ local FunkyRune = Isaac.GetCardIdByName("Funky Rune")
 if Encyclopedia then
 
 Encyclopedia.AddRune({
-  Class = "Funky Kong Pack (25+ Runes)",
   ID = FunkyRune,
   StatusFunc = function(self)
     self.Name = "Funky Mode!"
 
     return self
+  end,
+  RuneType = 1,
+})
+
+end
+```
+
+### If you have a custom unlock.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyRune = Isaac.GetCardIdByName("Funky Rune")
+local FunkyRuneUnlocked = false
+
+if Encyclopedia then
+
+Encyclopedia.AddRune({
+  ID = FunkyRune,
+  UnlockFunc = function(self)
+    if not FunkyRuneUnlocked then
+      self.Desc = "Defeat Funky Kong to unlock"
+      
+      return self
+    end
   end,
   RuneType = 1,
 })
