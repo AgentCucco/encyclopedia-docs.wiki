@@ -164,7 +164,6 @@ local FunkyItem = Isaac.GetItemIdByName("Funky Item")
 if Encyclopedia then
 
 Encyclopedia.AddItem({
-  Class = "Funky Kong Pack (25+ Items)",
   ID = FunkyItem,
   StatusFunc = function(self)
     -- Displays a random itempool every time the menu is updated.
@@ -186,7 +185,6 @@ local FunkyItemUnlocked = false
 if Encyclopedia then
 
 Encyclopedia.AddItem({
-  Class = "Funky Kong Pack (25+ Items)",
   ID = FunkyItem,
   UnlockFunc = function(self)
     if not FunkyItemUnlocked then
