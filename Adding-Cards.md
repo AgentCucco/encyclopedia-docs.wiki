@@ -109,7 +109,7 @@ Encyclopedia.AddCard({
 end
 ```
 
-### If you have custom display system.
+### If you have a custom display system.
 ```lua
 local MyMod = RegisterMod("Super Mod", 1)
 local FunkyCard = Isaac.GetCardIdByName("Funky Card")
@@ -123,6 +123,29 @@ Encyclopedia.AddCard({
     self.Name = "Funky Mode!"
 
     return self
+  end,
+})
+
+end
+```
+
+### If you have a custom unlock.
+```lua
+local MyMod = RegisterMod("Super Mod", 1)
+local FunkyCard = Isaac.GetCardIdByName("Funky Card")
+local FunkyCardUnlocked = false
+
+if Encyclopedia then
+
+Encyclopedia.AddCard({
+  Class = "Funky Kong Pack (25+ Cards)",
+  ID = FunkyCard,
+  UnlockFunc = function(self)
+    if not FunkyCardUnlocked then
+      self.Desc = "Defeat Funky Kong to unlock"
+      
+      return self
+    end
   end,
 })
 
