@@ -147,7 +147,6 @@ local ItemConfig = Isaac.GetItemConfig()
 local ItemPool = Game():GetItemPool()
 
 Encyclopedia.AddTrinket({
-  Class = "Funky Kong Pack (25+ Trinkets)",
   ID = FunkyTrinket,
   StatusFunc = function(self)
     -- Displays a random item sprite every time the menu is updated.
@@ -173,7 +172,6 @@ local FunkyTrinketUnlocked = false
 if Encyclopedia then
 
 Encyclopedia.AddTrinket({
-  Class = "Funky Kong Pack (25+ Trinkets)",
   ID = FunkyTrinket,
   UnlockFunc = function(self)
     if not FunkyTrinketUnlocked then
