@@ -20,7 +20,7 @@ if Encyclopedia then
 
 Encyclopedia.AddCard({
   ID = FunkyCard,
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
 })
 
 end
@@ -36,7 +36,7 @@ if Encyclopedia then
 Encyclopedia.AddCard({
   ID = FunkyCard,
   Name = "Funky Card",
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
 })
 
 end
@@ -67,7 +67,7 @@ local Wiki = {
 Encyclopedia.AddCard({
   ID = FunkyCard,
   WikiDesc = Wiki.Funky,
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
 })
 
 end
@@ -91,7 +91,7 @@ if Encyclopedia then
 Encyclopedia.AddCard({
   ID = FunkyCard,
   WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
 })
 
 end
@@ -110,7 +110,7 @@ Encyclopedia.AddCard({
   Class = "Funky Kong Pack (25+ Cards)",
   ID = FunkyCard,
   WikiDesc = Encyclopedia.EIDtoWiki(FunkyDescrption),
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
 })
 
 end
@@ -125,7 +125,7 @@ if Encyclopedia then
 
 Encyclopedia.AddCard({
   ID = FunkyCard,
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
   StatusFunc = function(self)
     self.Name = "Funky Mode!"
 
@@ -146,7 +146,7 @@ if Encyclopedia then
 
 Encyclopedia.AddCard({
   ID = FunkyCard,
-  Sprite = Encyclopedia.RegisterSprite("gfx/funkycardfronts.anm2", "Funky Card"),
+  Sprite = Encyclopedia.RegisterSprite("../content/gfx/ui_cardfronts.anm2", "Funky Card"),
   UnlockFunc = function(self)
     if not FunkyCardUnlocked then
       self.Desc = "Defeat Funky Kong to unlock"
