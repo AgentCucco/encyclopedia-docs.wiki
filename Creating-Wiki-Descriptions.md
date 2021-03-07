@@ -85,20 +85,19 @@ Output:
 {
   {
     {str = "Effect", fsize = 2, clr = 3, halign = 0},
-    {str = " Gives you a lot of funk. "}
+    {str = "Gives you a lot of funk."}
     {str = "If you get enough funk, you will summon Funky Kong."}
   }
 }
 {
   {
     {str = "Rest in peace", fsize = 2, clr = 3, halign = 0},
-    {str = "And then there's Chunky! "}
+    {str = "And then there's Chunky!"}
     {str = "... "}
-    {str = " He's dead."}
+    {str = "He's dead."}
   }
 }
 ```
-* There's a slight issue in regards to spaces, but nothing huge, you should be able to use this function with no issues if you don't want to spend the extra mile manually writing the Wiki description.
 
 ## Autogenerating from your mod's wiki using Python.
 Bundled with the mod, there is a folder called ``wiki_scraps``, it's the tool I made and used to get all of the wiki descriptions for items and trinkets. Feel free to modify it and use it to scrap your own mod's wiki entries, the ``readme.txt`` should have enough info to let you know what you should modify to make it work on your wiki.
